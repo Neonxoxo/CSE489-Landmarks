@@ -1,0 +1,45 @@
+AI USAGE - Justification and Specification
+Student: Projukti Sinha (ID 23301518)
+
+1. TOOL USED
+Claude (Claude Code, Anthropic), used in the Claude desktop app, Code tab.
+
+2. HOW AI WAS USED
+- Reading the exam brief (PDF) and the API reference (HTML) to extract the endpoint
+  formats, required parameters and the asynchronous visit flow.
+- Generating the first full version of the Android project: Gradle files, the
+  manifest, Kotlin sources (API layer, Room, repository, WorkManager worker, ViewModel,
+  fragments, adapters, helpers) and the XML layouts and resources.
+- Writing this README.txt and this Ai_usage.txt, based on the code that was generated.
+- Debugging: adding request/reply logging (Logcat tag LANDMARKS) to find why Add
+  landmark failed, then a final review that fixed three error-handling bugs (the 403
+  message, job status "failed", and permanent visit errors being retried).
+- Explaining the project structure and how the app works to the student.
+
+3. WHAT THE STUDENT CHANGED OR CHECKED
+- The student did not change the AI-generated code. The student ran the app on an
+  emulator and reported the results (see section 5).
+- The architecture (MVVM, Repository, Room as the single source of truth, WorkManager
+  for the visit queue and job polling) was proposed by the AI, not chosen by the student.
+- The student key is the student ID, as the exam states ("include your ID in every request as key").
+
+4. ASSUMPTIONS MADE BY THE AI (to verify on a device)
+- Image URLs are relative to the exm3 folder (BASE_URL + image path). Confirmed: landmark photos load in the list.
+- The score is a number in every landmark. Confirmed: scores display in the list.
+- A "Restore" button restores the most recently deleted landmark stored in this app. Not yet tested.
+
+5. TESTING (as observed by the student)
+- Emulators: Pixel 10 Pro and Pixel 7 Pro, API 37.
+- Landmarks tab: list loads with photos, titles, scores and Visit buttons. Sort button works.
+- Visit: the distance was calculated and shown.
+- Add/View tab: GPS coordinates fill in; a photo can be picked and previewed.
+- Add landmark: fails. Logcat showed the server replying with an nginx "403 Forbidden"
+  HTML page, not the API's key error. The same key reads the landmark list in a browser.
+- Server access only worked through a VPN, and only for 2-3 minutes per VPN server.
+- The student reported the app worked on first testing; separate results for the Map
+  tab, offline queueing, and Delete/Restore were not recorded.
+- The final error-handling fixes were made after this testing and have not been re-run.
+
+6. DISCLOSURE
+AI generated the initial code. The student is responsible for reviewing, understanding,
+building and testing it before submission.
