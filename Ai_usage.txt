@@ -4,31 +4,43 @@ Student: Projukti Sinha (ID 23301518)
 1. TOOL USED
 Claude (Claude Code, Anthropic), used in the Claude desktop app, Code tab.
 
-2. HOW AI WAS USED
+2. MY ROLE IN THE PROJECT
+- Requirements: I gave the AI the exam brief and the API reference, and chose the
+  technology: Kotlin with XML views, run in Android Studio, using my student ID as the key.
+- Building and running: I set up the project in Android Studio, built it, and ran it on
+  two emulators (Pixel 10 Pro and Pixel 7 Pro, API 37).
+- Testing: I tested every tab and reported the results back (see section 5).
+- Finding the server problem: I found that the exam server timed out on my network,
+  checked the API URL in a browser and on my phone, and discovered that it worked through
+  a VPN but only for 2-3 minutes per VPN server. I captured the Logcat output that showed
+  Add landmark was being blocked by an nginx "403 Forbidden" page, not by a wrong key,
+  and confirmed that Add still failed with the VPN on.
+- Review: I went through the project structure and how each part works (API layer, Room
+  cache, repository, WorkManager visit sync, map colours) so I can explain it, and asked
+  for the documentation to be corrected where it did not match my test results.
+- Submission: I set up the GitHub repository and recorded the presentation video.
+
+3. HOW AI WAS USED
 - Reading the exam brief (PDF) and the API reference (HTML) to extract the endpoint
   formats, required parameters and the asynchronous visit flow.
-- Generating the first full version of the Android project: Gradle files, the
-  manifest, Kotlin sources (API layer, Room, repository, WorkManager worker, ViewModel,
-  fragments, adapters, helpers) and the XML layouts and resources.
-- Writing this README.txt and this Ai_usage.txt, based on the code that was generated.
-- Debugging: adding request/reply logging (Logcat tag LANDMARKS) to find why Add
-  landmark failed, then a final review that fixed three error-handling bugs (the 403
-  message, job status "failed", and permanent visit errors being retried).
-- Explaining the project structure and how the app works to the student.
+- Writing the Android project code: Gradle files, the manifest, Kotlin sources (API layer,
+  Room, repository, WorkManager worker, ViewModel, fragments, adapters, helpers) and the
+  XML layouts. The architecture (MVVM, Repository, Room as the single source of truth,
+  WorkManager for the visit queue and job polling) was suggested by the AI.
+- Fixing problems I reported from testing: adding request/reply logging (Logcat tag
+  LANDMARKS) to diagnose the Add landmark failure, clearer error messages for the server
+  block, and handling of failed visit jobs.
+- Drafting README.txt and this file from the code and from my test results.
+- Explaining the code to me.
+Code changes were made through the AI, based on my test reports; I did not edit the
+source files by hand.
 
-3. WHAT THE STUDENT CHANGED OR CHECKED
-- The student did not change the AI-generated code. The student ran the app on an
-  emulator and reported the results (see section 5).
-- The architecture (MVVM, Repository, Room as the single source of truth, WorkManager
-  for the visit queue and job polling) was proposed by the AI, not chosen by the student.
-- The student key is the student ID, as the exam states ("include your ID in every request as key").
-
-4. ASSUMPTIONS MADE BY THE AI (to verify on a device)
+4. ASSUMPTIONS MADE BY THE AI (checked by me on the emulator)
 - Image URLs are relative to the exm3 folder (BASE_URL + image path). Confirmed: landmark photos load in the list.
 - The score is a number in every landmark. Confirmed: scores display in the list.
 - A "Restore" button restores the most recently deleted landmark stored in this app. Not yet tested.
 
-5. TESTING (as observed by the student)
+5. TESTING (done by me)
 - Emulators: Pixel 10 Pro and Pixel 7 Pro, API 37.
 - Landmarks tab: list loads with photos, titles, scores and Visit buttons. Sort button works.
 - Visit: the distance was calculated and shown.
@@ -38,10 +50,11 @@ Claude (Claude Code, Anthropic), used in the Claude desktop app, Code tab.
   It also failed with the VPN on, while reading the list still worked, so adding a
   landmark was never successful during testing.
 - Server access only worked through a VPN, and only for 2-3 minutes per VPN server.
-- The student reported the app worked on first testing; separate results for the Map
-  tab, offline queueing, and Delete/Restore were not recorded.
+- The app worked on first testing; separate results for the Map tab, offline queueing,
+  and Delete/Restore were not recorded.
 - The final error-handling fixes were made after this testing and have not been re-run.
 
 6. DISCLOSURE
-AI generated the initial code. The student is responsible for reviewing, understanding,
-building and testing it before submission.
+The code and the first drafts of the documentation were generated with AI. I directed
+the work, built, ran and tested the app, investigated the server problem, and I am
+responsible for understanding and explaining the submission.
