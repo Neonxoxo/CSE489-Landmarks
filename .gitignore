@@ -10,3 +10,4 @@ captures/
 .kotlin/
 # Not part of the app: the skills installer script that was already in this folder.
 install-skills.sh
+Presentation_Script.txt

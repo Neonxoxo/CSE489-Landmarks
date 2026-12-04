@@ -95,3 +95,7 @@ CHALLENGES FACED
   create_landmark returned an nginx "403 Forbidden" HTML page, not the API's JSON key
   error. This points to a block on the server side, not an invalid key. Logcat
   output from the LANDMARKS tag was used to find this.
+- Add landmark never worked, even with the VPN on and on a fresh VPN server where
+  reading landmarks and visiting still worked at the same time. So the Add feature
+  could not be confirmed against the live server; the multipart request follows the
+  API reference (title, lat, lon, optional image).

@@ -35,6 +35,8 @@ Claude (Claude Code, Anthropic), used in the Claude desktop app, Code tab.
 - Add/View tab: GPS coordinates fill in; a photo can be picked and previewed.
 - Add landmark: fails. Logcat showed the server replying with an nginx "403 Forbidden"
   HTML page, not the API's key error. The same key reads the landmark list in a browser.
+  It also failed with the VPN on, while reading the list still worked, so adding a
+  landmark was never successful during testing.
 - Server access only worked through a VPN, and only for 2-3 minutes per VPN server.
 - The student reported the app worked on first testing; separate results for the Map
   tab, offline queueing, and Delete/Restore were not recorded.
